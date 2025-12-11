@@ -25,7 +25,7 @@
     
     /* fondo para la página de login */
 .login-bg {
-  background: url('/images/fondo.png') no-repeat center center fixed;
+  background-image: url('/images/fondo.png') no-repeat center center fixed;
   background-size: cover;
 }
 

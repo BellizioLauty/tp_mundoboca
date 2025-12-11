@@ -4,7 +4,7 @@ const router = express.Router();
 const adminController = require('../controllers/admin.controller');
 const productController = require('../controllers/product.controller');
 const upload = require('../middlewares/upload');
-const ensureAdmin = require('../middlewares/ensureAdmin'); // ✅ CORRECTO
+const ensureAdmin = require('../middlewares/ensureAdmin');
 
 // views
 router.get('/login', adminController.loginView);
