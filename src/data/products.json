@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "name": "Buzo WMN DKHD",
+    "desc": "Buzo de Boca modelo WMN DKHD",
+    "price": 124999,
+    "category": "Buzos",
+    "image": "/images/Buzo_WMN_DKHD.png",
+    "active": true,
+    "stock": 50
+  },
+  {
+    "id": 2,
+    "name": "Buzo DNA Boca Jrs",
+    "desc": "Buzo DNA Boca Juniors",
+    "price": 119999,
+    "category": "Buzos",
+    "image": "/images/Buzo_DNA_Boca_Jrs.png",
+    "active": true,
+    "stock": 50
+  },
+  {
+    "id": 3,
+    "name": "Buzo Tiro Boca Jrs",
+    "desc": "Buzo Tiro Boca Juniors",
+    "price": 129999,
+    "category": "Buzos",
+    "image": "/images/Buzo_Tiro_Boca_Jrs.png",
+    "active": true,
+    "stock": 50
+  },
+  {
+    "id": 4,
+    "name": "Top de Entrenamiento Boca Jrs",
+    "desc": "Top de entrenamiento Boca Juniors",
+    "price": 119999,
+    "category": "Buzos",
+    "image": "/images/Top_Entrenamiento_Boca_Jrs.png",
+    "active": true,
+    "stock": 50
+  },
+  {
+    "id": 5,
+    "name": "Top de Entrenamiento Tiro",
+    "desc": "Top de entrenamiento Tiro",
+    "price": 119999,
+    "category": "Buzos",
+    "image": "/images/Top_Entrenamiento_Tiro.png",
+    "active": true,
+    "stock": 50
+  },
+  {
+    "id": 6,
+    "name": "Buzo Azul con Capucha",
+    "desc": "Buzo azul con capucha",
+    "price": 89999,
+    "category": "Buzos",
+    "image": "/images/Buzo_Azul_Capucha.png",
+    "active": true,
+    "stock": 50
+  },
+  {
+    "id": 7,
+    "name": "Buzo Estampado con Capucha",
+    "desc": "Buzo estampado con capucha",
+    "price": 94999,
+    "category": "Buzos",
+    "image": "/images/Buzo_Estampado_Capucha.png",
+    "active": true,
+    "stock": 50
+  },
+  {
+    "id": 8,
+    "name": "Camiseta Alternativa",
+    "desc": "Camiseta alternativa de Boca",
+    "price": 199999,
+    "category": "Camisetas",
+    "image": "/images/Camiseta_Alternativa.png",
+    "active": true,
+    "stock": 50
+  },
+  {
+    "id": 9,
+    "name": "Camiseta Titular",
+    "desc": "Camiseta titular de Boca",
+    "price": 199999,
+    "category": "Camisetas",
+    "image": "/images/Camiseta_Titular.png",
+    "active": true,
+    "stock": 50
+  },
+  {
+    "id": 10,
+    "name": "Camiseta de Entrenamiento",
+    "desc": "Camiseta de entrenamiento",
+    "price": 69999,
+    "category": "Camisetas",
+    "image": "/images/Camiseta_Entrenamiento.png",
+    "active": true,
+    "stock": 50
+  },
+  {
+    "id": 11,
+    "name": "Camiseta Boca Jrs UBP",
+    "desc": "Camiseta Boca Jrs UBP",
+    "price": 64999,
+    "category": "Camisetas",
+    "image": "/images/Camiseta_Boca_Jrs_UBP.png",
+    "active": true,
+    "stock": 50
+  },
+  {
+    "id": 12,
+    "name": "Camiseta de Arquero",
+    "desc": "Camiseta de arquero",
+    "price": 119999,
+    "category": "Camisetas",
+    "image": "/images/Camiseta_Arquero.png",
+    "active": true,
+    "stock": 50
+  },
+  {
+    "id": 13,
+    "name": "Camiseta de Entrenamiento Tiro Boca Jrs",
+    "desc": "Camiseta entrenamiento Tiro Boca Jrs",
+    "price": 69999,
+    "category": "Camisetas",
+    "image": "/images/Camiseta_Entrenamiento_Tiro_Boca_Jrs.png",
+    "active": true,
+    "stock": 50
+  },
+  {
+    "id": 14,
+    "name": "Camiseta Pre Partido",
+    "desc": "Camiseta pre partido de Boca",
+    "price": 79999,
+    "category": "Camisetas",
+    "image": "/images/Camiseta_Pre_Partido.png",
+    "active": true,
+    "stock": 50
+  }
+]

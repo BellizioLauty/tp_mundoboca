@@ -1,0 +1,48 @@
+
+    :root{--bg:#fff;--fg:#111;--card:#f7f7f7;--accent:#003d99}
+    [data-theme="dark"]{--bg:#071127;--fg:#eef;--card:#0d1628;--accent:#5aa0ff;}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial;background:var(--bg);color:var(--fg)}
+    .container{max-width:1100px;margin:18px auto;padding:12px}
+    .header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{width:56px;height:56px;object-fit:contain;border-radius:8px}
+    .brand-title{font-weight:700;font-size:1.3rem}
+    .topbar{display:flex;gap:8px;align-items:center}
+    .search{padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.08)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
+    .card{background:var(--card);padding:12px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)}
+    .product-img img{width:100%;height:220px;object-fit:cover;border-radius:6px}
+    .btn{background:var(--accent);color:#fff;padding:8px 12px;border-radius:8px;border:0;cursor:pointer}
+    .btn.small{padding:6px 8px;font-size:0.9rem}
+    .btn.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+    .muted{color:rgba(0, 0, 0, 0.5)}
+    .hidden{display:none}
+    .modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.2);z-index:40}
+    .toast{position:fixed;right:16px;bottom:16px;background:#222;color:#fff;padding:10px 14px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.3)}
+    .toast.hidden{display:none}
+    footer.footer{margin-top:22px;text-align:center;color:rgba(0,0,0,0.45)}
+    
+    /* fondo para la página de login */
+.login-bg {
+  background: url('/images/fondo.png') no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* contenedor centrado */
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+/* tarjeta del login */
+.login-card {
+  background: rgba(255, 255, 255, 0.90);
+  padding: 30px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}

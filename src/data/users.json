@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "name": "admin",
+    "email": "admin@tp.local",
+    "password": "$2b$10$gItq7ifRsXSNbKb3d6kH8.JWdnv/KpN7P9qJpp1f1YVPXJplowj6.",
+    "role": "admin"
+  }
+]

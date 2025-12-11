@@ -1,0 +1,116 @@
+<% layout = 'layout'; %>
+
+<style>
+  .form-wrapper{
+    max-width: 650px;
+    margin: 0 auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+
+  .form-title{
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+    color:#003087;
+  }
+
+  label{
+    font-weight: 600;
+    margin-top: 12px;
+    display: block;
+  }
+
+  input,
+  textarea,
+  select{
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-top: 5px;
+    font-size: 15px;
+  }
+
+  textarea{
+    resize: vertical;
+  }
+
+  .form-actions{
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .btn{
+    background:#003087;
+    color:white;
+    padding:10px 18px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+    text-decoration:none;
+  }
+
+  .btn:hover{
+    opacity:0.85;
+  }
+
+  .btn-secondary{
+    background:#555;
+  }
+
+  .img-preview{
+    width: 180px;
+    border-radius: 8px;
+    margin-top: 10px;
+    border:1px solid #ccc;
+  }
+</style>
+
+<div class="form-wrapper">
+  <div class="form-title">
+    <%= product ? "Editar Producto" : "Agregar Producto" %>
+  </div>
+
+  <form method="POST" 
+        action="<%= product ? '/api/products/' + product.id + '?_method=PUT' : '/api/products' %>" 
+        enctype="multipart/form-data">
+
+    <label>Nombre del producto:</label>
+    <input type="text" name="name" value="<%= product ? product.name : '' %>" required>
+
+    <label>Descripcion:</label>
+    <textarea name="desc" rows="3"><%= product ? product.desc : '' %></textarea>
+
+    <label>Precio:</label>
+    <input type="number" name="price" value="<%= product ? product.price : '' %>" required>
+
+    <label>Categoria:</label>
+    <select name="category">
+      <option value="Buzos" <%= product && product.category === "Buzos" ? "selected" : "" %>>Buzos</option>
+      <option value="Camisetas" <%= product && product.category === "Camisetas" ? "selected" : "" %>>Camisetas</option>
+      <option value="general" <%= product && product.category === "general" ? "selected" : "" %>>General</option>
+    </select>
+
+    <label>Stock:</label>
+    <input type="number" name="stock" value="<%= product ? product.stock : 50 %>" required>
+
+    <label>Imagen del producto:</label>
+    <input type="file" name="image">
+
+    <% if(product){ %>
+      <img src="<%= product.image %>" class="img-preview">
+    <% } %>
+
+    <div class="form-actions">
+      <a href="/admin/dashboard" class="btn btn-secondary">Cancelar</a>
+      <button class="btn"><%= product ? "Guardar Cambios" : "Crear Producto" %></button>
+    </div>
+
+  </form>
+</div>

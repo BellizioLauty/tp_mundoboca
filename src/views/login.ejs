@@ -1,0 +1,18 @@
+<% layout = 'layout'; %>
+<% var loginPage = true; %>
+
+<div class="login-wrapper">
+  <div class="login-card">
+    <h2>inicio de sesion de administrador</h2>
+
+    <form method="post" action="/admin/login">
+      <div><input name="email" placeholder="email" value="admin@tp.local"></div>
+      <div><input name="password" placeholder="password" type="password" value="admin123"></div>
+      <div style="margin-top:8px">
+        <button class="btn">ingresar</button>
+        <button type="button" onclick="document.querySelector('[name=email]').value='admin@tp.local'; document.querySelector('[name=password]').value='admin123'">acceso rapido</button>
+      </div>
+      <% if (error) { %><div style="color:red;margin-top:8px">credenciales invalidas</div><% } %>
+    </form>
+  </div>
+</div>

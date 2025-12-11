@@ -1,0 +1,269 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MundoBoca - Promocion</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="/images/MundoBoca.png" alt="MundoBoca" class="logo">
+        <div class="brand-title">MundoBoca</div>
+      </div>
+      <div class="topbar">
+        <input id="search" placeholder="Buscar..." class="search" aria-label="buscar">
+        <select id="category" class="search" aria-label="categoria">
+          <option value="all">Todas</option>
+          <option value="Buzos">Buzos</option>
+          <option value="Camisetas">Camisetas</option>
+        </select>
+        <button id="themeBtn" class="btn">Tema</button>
+        <button id="cartBtn" class="btn">Carrito <span id="cartCount">0</span></button>
+      </div>
+    </header>
+
+    <section id="welcome" class="card">
+      <h2>Bienvenido</h2>
+      <p>Ingresá tu nombre para comenzar</p>
+      <input id="userName" placeholder="Tu nombre" aria-label="tu nombre">
+      <button id="startBtn" class="btn">Continuar</button>
+    </section>
+
+    <section id="productsSection" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div><strong id="greeting"></strong><div class="muted">Seleccioná productos</div></div>
+        <div>Mostrando <span id="shown">0</span></div>
+      </div>
+      <div id="grid" class="grid" aria-live="polite"></div>
+      <div id="pcontrols" style="display:flex;justify-content:center;gap:8px;margin-top:12px">
+        <button id="prev" class="btn secondary">Anterior</button>
+        <span id="pageInfo">1</span>
+        <button id="next" class="btn">Siguiente</button>
+      </div>
+    </section>
+
+    <div id="cartModal" class="hidden modal" role="dialog" aria-modal="true">
+      <h3>Carrito</h3>
+      <div id="cartList"></div>
+      <div>Total: <span id="cartTotal">$0</span></div>
+      <button id="confirmBtn" class="btn">Confirmar compra</button>
+      <button id="closeCart" class="btn secondary">Seguir</button>
+    </div>
+
+    <div id="ticketModal" class="hidden modal" role="dialog" aria-modal="true">
+      <h3>Ticket</h3>
+      <div id="ticketContent"></div>
+      <button id="downloadPdf" class="btn">Descargar PDF</button>
+      <button id="finish" class="btn secondary">Salir</button>
+    </div>
+
+    <div id="toast" class="toast hidden" aria-live="polite"></div>
+
+    <footer class="footer"></footer>
+  </div>
+
+<script type="module">
+//funcion id
+function $(id){ return document.getElementById(id); }
+
+//variable donde se guardan los productos
+let products = [];
+
+//pagina actual
+let page = 1;
+
+//cantidad de productos por pagina
+const PER_PAGE = 6;
+
+//nombre del usuario ingresado al inicio
+let currentUser = '';
+
+import { formatPrice } from './js/ui.js';
+
+//funcion que muestra los avisos
+function showToast(msg){
+  const t = $('toast');
+  t.innerText = msg;
+  t.classList.remove('hidden');
+  setTimeout(()=> t.classList.add('hidden'), 1700);
+}
+
+async function fetchProducts(){
+  const term = $('search').value.trim().toLowerCase();
+  const cat = $('category').value;
+
+  if(term.length > 0){
+    //busqueda global
+    const resp = await fetch('/api/products/all');
+    const data = await resp.json();
+    let list = data.products;
+    if(cat && cat !== 'all') list = list.filter(p => p.category === cat);
+    list = list.filter(p =>
+      p.name.toLowerCase().includes(term) ||
+      (p.desc && p.desc.toLowerCase().includes(term))
+    );
+    products = list;
+    $('shown').innerText = list.length;
+    //oculto controles de paginacion
+    document.getElementById('prev').style.display = 'none';
+    document.getElementById('next').style.display = 'none';
+    document.getElementById('pageInfo').style.display = 'none';
+    renderProducts();
+  } else {
+    //paginacion normal por backend
+    const resp = await fetch(`/api/products?page=${page}&limit=${PER_PAGE}&category=${cat}`);
+    const data = await resp.json();
+    products = data.products;
+    $('shown').innerText = data.total;
+    //mostrar controles de paginacion
+    document.getElementById('prev').style.display = 'inline-block';
+    document.getElementById('next').style.display = 'inline-block';
+    document.getElementById('pageInfo').style.display = 'inline-block';
+    document.getElementById('pageInfo').innerText = `pagina ${data.page}`;
+    renderProducts();
+  }
+}
+
+//funcion productos y muestra el id
+function renderProducts(){
+  const grid = $('grid');
+  if(!products || products.length === 0){
+    grid.innerHTML = '<div class="card">No hay productos para mostrar</div>';
+    return;
+  }
+  grid.innerHTML = products.map(p=>`
+    <div class="card">
+      <div class="product-img"><img src="${p.image}" alt="${p.name}"></div>
+      <div style="font-weight:700">${p.name}</div>
+      <div class="muted">${p.desc || ''}</div>
+      <div class="muted">id: ${p.id}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+        <div style="font-weight:700">${formatPrice(p.price)}</div>
+        <div><button class="btn small" onclick="addToCart(${p.id})">Agregar</button></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+//paginador y buscador
+$('category').onchange = ()=>{ page=1; fetchProducts(); }
+$('prev').onclick = ()=>{ if(page>1){ page--; fetchProducts(); } }
+$('next').onclick = ()=>{ page++; fetchProducts(); }
+//filtro por texto en el buscador
+$('search').oninput = ()=>{
+  page = 1;
+  fetchProducts();
+}
+
+//funciones para el carrito almacenado
+function loadCart(){ return JSON.parse(sessionStorage.getItem('tp_cart')||'{}'); }
+function saveCart(c){ sessionStorage.setItem('tp_cart', JSON.stringify(c)); }
+
+//actualiza el contador de items
+function updateBadge(){ const c = Object.values(loadCart()).reduce((s,i)=>s+(i.quantity||0),0); $('cartCount').innerText = c; }
+
+//funcion que agrega un producto al carrito
+window.addToCart = async function(id){
+  const resp = await fetch(`/api/products/${id}`);
+  if(!resp.ok){ showToast('producto no disponible'); return; }
+  const p = await resp.json();
+  let cart = loadCart();
+  if(!cart[id]) cart[id] = { id: p.id, name: p.name, price: p.price, quantity:0 };
+  cart[id].quantity++;
+  saveCart(cart);
+  updateBadge();
+  showToast('agregado al carrito');
+}
+
+//pedir nombre del cliente
+$('startBtn').onclick = ()=>{
+  const name = $('userName').value.trim();
+  if(!name){ showToast('ingresa tu nombre'); return; }
+  currentUser = name;
+  $('greeting').innerText = 'hola, ' + name;
+  $('welcome').classList.add('hidden');
+  $('productsSection').classList.remove('hidden');
+  fetchProducts();
+};
+
+//cambiar tema claro/oscuro
+$('themeBtn').onclick = ()=>{
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if(dark){ document.documentElement.removeAttribute('data-theme'); localStorage.setItem('theme','light'); } else { document.documentElement.setAttribute('data-theme','dark'); localStorage.setItem('theme','dark'); }
+};
+const th = localStorage.getItem('theme') || 'light';
+if(th==='dark') document.documentElement.setAttribute('data-theme','dark');
+
+//mostrar modal de carrito con lista de items y total
+$('cartBtn').onclick = ()=> {
+  const cart = loadCart();
+  const list = Object.values(cart);
+  if(list.length===0) { showToast('carrito vacio'); return; }
+  let html = '<table style="width:100%"><thead><tr><th>producto</th><th>cant</th><th>subtotal</th></tr></thead><tbody>';
+  let total = 0;
+  list.forEach(it=>{
+    html += `<tr><td>${it.name}</td><td>${it.quantity}</td><td>${formatPrice(it.price*it.quantity)}</td></tr>`;
+    total += it.price*it.quantity;
+  });
+  html += `</tbody></table>`;
+  $('cartList').innerHTML = html;
+  $('cartTotal').innerText = formatPrice(total);
+  $('cartModal').classList.remove('hidden');
+};
+$('closeCart').onclick = ()=> $('cartModal').classList.add('hidden');
+
+//funcion que envia la venta al backend
+$('confirmBtn').onclick = async ()=>{
+  if(!currentUser){ showToast('ingresa tu nombre'); return; }
+  const cart = loadCart();
+  const items = Object.values(cart).map(i=>({ id:i.id, name:i.name, price:i.price, quantity:i.quantity }));
+  const total = items.reduce((s,i)=>s + (i.price||0)*i.quantity, 0);
+  const resp = await fetch('/api/sales', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ userName: currentUser, items, total }) });
+  const data = await resp.json();
+  if(data.ok){
+    sessionStorage.removeItem('tp_cart');
+    updateBadge();
+    $('cartModal').classList.add('hidden');
+    showTicket({ id: data.saleId, userName: currentUser, items, total: data.total, date: new Date().toISOString() });
+  } else {
+    showToast('error al procesar compra');
+  }
+};
+
+//funcion que arma el ticket en pantalla
+function showTicket(sale){
+  let html = `<div><strong>empresa:</strong> mundo boca</div><div><strong>cliente:</strong> ${sale.userName}</div><div><strong>fecha:</strong> ${new Date(sale.date).toLocaleString()}</div><hr><ul>`;
+  sale.items.forEach(i=> html += `<li>${i.quantity} x ${i.name} — ${formatPrice((i.price||0)*i.quantity)}</li>`);
+  html += `</ul><div><strong>total: ${formatPrice(sale.total)}</strong></div>`;
+  $('ticketContent').innerHTML = html;
+  $('ticketModal').classList.remove('hidden');
+  window._lastTicket = sale;
+}
+
+//funcion que genera un pdf
+$('downloadPdf').onclick = ()=>{
+  const sale = window._lastTicket;
+  if(!sale) return showToast('no hay ticket');
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  doc.text('ticket - mundo boca', 14, 20);
+  doc.text('cliente: ' + sale.userName, 14, 30);
+  let y = 40;
+  sale.items.forEach(i=>{ doc.text(`${i.quantity} x ${i.name} = ${formatPrice((i.price||0)*i.quantity)}`, 14, y); y+=8; });
+  doc.text('total: ' + formatPrice(sale.total), 14, y+8);
+  doc.save('ticket.pdf');
+};
+
+//boton salir del ticket vuelve al inicio
+$('finish').onclick = ()=> window.location.reload();
+
+//inicializar contador del carrito
+updateBadge();
+</script>
+</body>
+</html>

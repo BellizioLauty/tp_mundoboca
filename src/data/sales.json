@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "userName": "lauty",
+    "items": [
+      {
+        "id": 2,
+        "name": "Buzo DNA Boca Jrs",
+        "price": 119999,
+        "quantity": 1
+      },
+      {
+        "id": 3,
+        "name": "Buzo Tiro Boca Jrs",
+        "price": 129999,
+        "quantity": 1
+      }
+    ],
+    "total": 249998,
+    "date": "2025-12-10T19:27:29.213Z"
+  }
+]

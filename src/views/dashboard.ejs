@@ -1,0 +1,134 @@
+<% layout = 'layout'; %>
+  <style>
+  .admin-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+  }
+  .admin-title{
+    font-size:28px;
+    font-weight:700;
+  }
+  .admin-actions{
+    display:flex;
+    gap:10px;
+  }
+  .btn{
+    background:#003087;
+    color:white;
+    padding:8px 16px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    text-decoration:none;
+    font-size:14px;
+  }
+  .btn:hover{ opacity:0.85; }
+
+  .btn-secondary{
+    background:#555;
+  }
+  .btn-danger{
+    background:#c62828;
+  }
+  .btn-success{
+    background:#2e7d32;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:18px;
+  }
+  th,td{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+  }
+  th{
+    background:#f2f2f2;
+  }
+  .badge{
+    padding:4px 8px;
+    border-radius:4px;
+    font-size:12px;
+    font-weight:700;
+  }
+  .badge-active{
+    background:#2e7d32;
+    color:white;
+  }
+  .badge-inactive{
+    background:#c62828;
+    color:white;
+  }
+  .actions{
+    display:flex;
+    gap:8px;
+  }
+  .actions form{
+    display:inline;
+  }
+</style>
+
+<div class="admin-header">
+  <div class="admin-title">Panel de Administracion</div>
+
+  <div class="admin-actions">
+    <a href="/admin/product/new" class="btn">Agregar Producto</a>
+    <a href="/admin/export-sales" class="btn-secondary btn">Exportar Ventas</a>
+    <a href="/admin/logout" class="btn-secondary btn">Salir</a>
+  </div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Producto</th>
+      <th>Categoria</th>
+      <th>Precio</th>
+      <th>Stock</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% products.forEach(function(p){ %>
+      <tr>
+        <td><%= p.id %></td>
+        <td><strong><%= p.name %></strong></td>
+        <td><%= p.category %></td>
+        <td>$<%= String(p.price).replace(/\B(?=(\d{3})+(?!\d))/g, '.') %></td>
+        <td><%= p.stock %></td>
+
+        <td>
+          <% if(p.active){ %>
+            <span class="badge badge-active">Activo</span>
+          <% } else { %>
+            <span class="badge badge-inactive">Oculto</span>
+          <% } %>
+        </td>
+
+        <td>
+          <div class="actions">
+
+            <a href="/admin/product/edit/<%= p.id %>" class="btn btn-success">Editar</a>
+
+            <% if(p.active){ %>
+              <form method="post" action="/api/products/<%= p.id %>?_method=DELETE">
+                <button class="btn btn-danger">Ocultar</button>
+              </form>
+            <% } else { %>
+              <form method="post" action="/api/products/<%= p.id %>/activate">
+                <button class="btn btn-success">Activar</button>
+              </form>
+            <% } %>
+
+          </div>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
