@@ -139,16 +139,7 @@
     "active": true,
     "stock": 50
   },
-  {
-    "id": 15,
-    "name": "busito",
-    "desc": "dfsf",
-    "price": 50,
-    "category": "Buzos",
-    "image": "/uploads/1765455988404-Captura de pantalla 2025-11-30 153406.png",
-    "active": false,
-    "stock": 50
-  },
+
   {
     "id": 16,
     "name": "busito",
